@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arnav Creations — Freelance Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&amp;display=swap" rel="stylesheet"/>
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0D0D0D;
+      --paper:   #F7F5F0;
+      --cream:   #EDEAE2;
+      --accent:  #6B4EFF;
+      --accent2: #FF6B35;
+      --muted:   #6B6860;
+      --white:   #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 5vw;
+      background: rgba(247,245,240,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(107,78,255,0.08);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.35rem;
+      letter-spacing: -0.03em; color: var(--ink);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    nav ul {
+      list-style: none; display: flex; gap: 2.5rem;
+    }
+    nav ul a {
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+      color: var(--muted); text-decoration: none; text-transform: uppercase;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--ink); color: var(--white) !important;
+      padding: .55rem 1.4rem; border-radius: 100px;
+      font-weight: 500 !important; transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 0 5vw; padding-top: 6rem; gap: 3rem;
+      align-items: center;
+    }
+    .hero-text {}
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--cream); border: 1px solid rgba(107,78,255,0.2);
+      padding: .4rem 1rem; border-radius: 100px;
+      font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 2rem;
+    }
+    .eyebrow::before {
+      content: ''; width: 7px; height: 7px;
+      background: var(--accent); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform: scale(1); }
+      50% { opacity:.4; transform: scale(.7); }
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 800; line-height: 1.04;
+      letter-spacing: -0.04em; margin-bottom: 1.6rem;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--accent);
+      display: block; position: relative;
+    }
+    .hero h1 em::after {
+      content: '';
+      display: block;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      margin-top: .2rem;
+      width: 60%;
+    }
+    .hero p {
+      font-size: 1.1rem; line-height: 1.75;
+      color: var(--muted); max-width: 440px; margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+      padding: .85rem 2.2rem; border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem; font-weight: 500;
+      text-decoration: none; letter-spacing: .01em;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 24px rgba(107,78,255,.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(107,78,255,.4); }
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      padding: .85rem 2.2rem; border-radius: 100px;
+      font-size: .95rem; font-weight: 500;
+      text-decoration: none; border: 1.5px solid rgba(13,13,13,.2);
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+    }
+    .hero-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2.5rem;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 24px 80px rgba(13,13,13,.1);
+      position: relative; z-index: 2;
+    }
+    .card-header {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;
+    }
+    .avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem; font-weight: 800; color: var(--white);
+      flex-shrink: 0;
+    }
+    .card-header-text h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 1.05rem;
+    }
+    .card-header-text p { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+    .card-stats {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat {
+      background: var(--cream); border-radius: 14px;
+      padding: 1rem; text-align: center;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 800; color: var(--accent);
+    }
+    .stat-label { font-size: .72rem; color: var(--muted); margin-top: .25rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tag {
+      background: var(--cream); color: var(--ink);
+      padding: .35rem .85rem; border-radius: 100px;
+      font-size: .78rem; font-weight: 500; letter-spacing: .02em;
+    }
+    .tag.accent { background: var(--accent); color: var(--white); }
+
+    /* floating blobs */
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5;
+      pointer-events: none; z-index: 1;
+    }
+    .blob-1 { width: 300px; height: 300px; background: var(--accent); top: -80px; right: -60px; }
+    .blob-2 { width: 220px; height: 220px; background: var(--accent2); bottom: 0; left: -40px; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden; background: var(--ink);
+      padding: 1.1rem 0; margin: 3rem 0;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap; width: max-content;
+    }
+    .marquee-track span {
+      font-family: 'Syne', sans-serif;
+      font-size: .9rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: rgba(255,255,255,.6);
+    }
+    .marquee-track .dot { color: var(--accent); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SERVICES ── */
+    .section { padding: 6rem 5vw; }
+    .section-label {
+      font-size: .78rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -.03em;
+      line-height: 1.1; margin-bottom: 1.25rem;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1rem;
+      line-height: 1.7; max-width: 500px; font-weight: 300;
+    }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .service-card {
+      background: var(--white); border-radius: 20px;
+      padding: 2.2rem; cursor: default;
+      border: 1px solid transparent;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .service-card:hover {
+      border-color: var(--accent); transform: translateY(-4px);
+      box-shadow: 0 12px 48px rgba(107,78,255,.12);
+    }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--cream); margin-bottom: 1.4rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: .75rem; letter-spacing: -.01em;
+    }
+    .service-card p { font-size: .88rem; line-height: 1.7; color: var(--muted); }
+    .service-arrow {
+      margin-top: 1.5rem; font-size: .85rem; color: var(--accent);
+      font-weight: 500; display: flex; align-items: center; gap: .4rem;
+    }
+
+    /* ── PROCESS ── */
+    .process-section { background: var(--ink); color: var(--white); }
+    .process-section .section-label { color: var(--accent2); }
+    .process-section .section-title { color: var(--white); }
+    .process-section .section-sub { color: rgba(255,255,255,.55); }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; margin-top: 4rem; position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute; top: 2rem; left: 2rem; right: 2rem; height: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: .3; z-index: 0;
+    }
+    .step { position: relative; z-index: 1; }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--accent); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .step h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      margin-bottom: .6rem; color: var(--white);
+    }
+    .step p { font-size: .85rem; line-height: 1.7; color: rgba(255,255,255,.5); }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .portfolio-card {
+      border-radius: 20px; overflow: hidden;
+      position: relative; aspect-ratio: 16/9;
+      cursor: pointer;
+    }
+    .portfolio-bg {
+      width: 100%; height: 100%; transition: transform .4s;
+    }
+    .portfolio-card:hover .portfolio-bg { transform: scale(1.05); }
+    .p1 { background: linear-gradient(135deg, #6B4EFF 0%, #FF6B35 100%); }
+    .p2 { background: linear-gradient(135deg, #0D0D0D 0%, #6B4EFF 100%); }
+    .p3 { background: linear-gradient(135deg, #FF6B35 0%, #FFD166 100%); }
+    .p4 { background: linear-gradient(135deg, #06D6A0 0%, #118AB2 100%); }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,13,13,.9) 0%, transparent 60%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2rem;
+    }
+    .portfolio-tag {
+      display: inline-block;
+      background: rgba(255,255,255,.15); backdrop-filter: blur(8px);
+      color: var(--white); padding: .3rem .8rem; border-radius: 100px;
+      font-size: .72rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase;
+      margin-bottom: .75rem; width: fit-content;
+    }
+    .portfolio-overlay h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--white);
+    }
+    /* large card spans both columns */
+    .portfolio-card.large { grid-column: span 2; aspect-ratio: 21/7; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .testimonial-card {
+      background: var(--white); border-radius: 20px;
+      padding: 2rem; position: relative;
+    }
+    .quote-mark {
+      font-size: 4rem; line-height: 1; color: var(--accent);
+      font-family: serif; margin-bottom: .5rem; opacity: .3;
+    }
+    .testimonial-card p {
+      font-size: .9rem; line-height: 1.75; color: var(--muted);
+      margin-bottom: 1.5rem; font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: .85rem; }
+    .author-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 700; color: var(--white); font-size: .9rem;
+    }
+    .av1 { background: linear-gradient(135deg, #6B4EFF, #FF6B35); }
+    .av2 { background: linear-gradient(135deg, #06D6A0, #118AB2); }
+    .av3 { background: linear-gradient(135deg, #FFD166, #FF6B35); }
+    .author-info h4 { font-size: .9rem; font-weight: 600; }
+    .author-info p { font-size: .78rem; color: var(--muted); margin-top: .1rem; font-style: normal; }
+    .stars { color: #FFD166; font-size: .85rem; margin-bottom .75rem; }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem; align-items: start;
+    }
+    .pricing-card {
+      background: var(--white); border-radius: 24px;
+      padding: 2.5rem; border: 1.5px solid transparent;
+      transition: border-color .2s;
+    }
+    .pricing-card.featured {
+      background: var(--accent); border-color: var(--accent);
+      transform: scale(1.04);
+    }
+    .pricing-card .plan-name {
+      font-family: 'Syne', sans-serif; font-size: .82rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+      color: var(--muted); margin-bottom: 1rem;
+    }
+    .pricing-card.featured .plan-name { color: rgba(255,255,255,.7); }
+    .price {
+      font-family: 'Syne', sans-serif; font-size: 2.8rem;
+      font-weight: 800; letter-spacing: -.04em;
+      margin-bottom: 1.5rem; line-height: 1;
+    }
+    .price sub { font-size: 1rem; font-weight: 400; vertical-align: middle; }
+    .pricing-card.featured .price { color: var(--white); }
+    .feature-list { list-style: none; margin-bottom: 2rem; }
+    .feature-list li {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .88rem; padding: .55rem 0;
+      border-bottom: 1px solid var(--cream); color: var(--ink);
+    }
+    .pricing-card.featured .feature-list li {
+      border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.85);
+    }
+    .feature-list li::before {
+      content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0;
+    }
+    .pricing-card.featured .feature-list li::before { color: var(--white); }
+    .btn-plan {
+      display: block; text-align: center; text-decoration: none;
+      padding: .85rem; border-radius: 100px; font-weight: 500; font-size: .9rem;
+      background: var(--cream); color: var(--ink);
+      transition: background .2s;
+    }
+    .btn-plan:hover { background: var(--accent); color: var(--white); }
+    .pricing-card.featured .btn-plan {
+      background: var(--white); color: var(--accent);
+    }
+    .pricing-card.featured .btn-plan:hover {
+      background: var(--ink); color: var(--white);
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--accent) 0%, #3D28C7 100%);
+      margin: 0 5vw 6rem; border-radius: 28px;
+      padding: 5rem 4rem; text-align: center; color: var(--white);
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,.05); border-radius: 50%;
+      top: -150px; right: -100px;
+    }
+    .cta-banner::after {
+      content: ''; position: absolute;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,.05); border-radius: 50%;
+      bottom: -100px; left: -50px;
+    }
+    .cta-banner h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -.03em;
+      margin-bottom: 1rem; position: relative; z-index: 1;
+    }
+    .cta-banner p {
+      color: rgba(255,255,255,.75); font-size: 1rem; max-width: 440px;
+      margin: 0 auto 2rem; font-weight: 300; line-height: 1.7;
+      position: relative; z-index: 1;
+    }
+    .cta-banner .btn-white {
+      background: var(--white); color: var(--accent);
+      padding: .9rem 2.5rem; border-radius: 100px;
+      font-weight: 600; text-decoration: none; display: inline-block;
+      font-size: .95rem; transition: transform .2s, box-shadow .2s;
+      position: relative; z-index: 1;
+    }
+    .cta-banner .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,.55);
+      padding: 4rem 5vw 2rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+      color: var(--white); text-decoration: none; display: block; margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-desc { font-size: .85rem; line-height: 1.75; max-width: 220px; }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      color: var(--white); font-size: .9rem; margin-bottom: 1.2rem;
+      text-transform: uppercase; letter-spacing: .07em;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .7rem; }
+    .footer-col ul a {
+      color: rgba(255,255,255,.5); text-decoration: none;
+      font-size: .85rem; transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem; font-size: .8rem;
+    }
+    .socials { display: flex; gap: 1rem; }
+    .socials a {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.07);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.55); text-decoration: none; font-size: .85rem;
+      transition: background .2s, color .2s;
+    }
+    .socials a:hover { background: var(--accent); color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 8rem; }
+      .hero-visual { display: none; }
+      .services-grid, .testimonials-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav ul { display: none; }
+    }
+    @media (max-width: 600px) {
+      .services-grid, .testimonials-grid, .pricing-grid,
+      .process-steps, .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-card.large { grid-column: span 1; }
+      .pricing-card.featured { transform: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-banner { padding: 3rem 2rem; margin: 0 1rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+<a class="logo" href="#">Arnav<span>.</span>Creations</a>
+<ul>
+<li><a href="#services">Services</a></li>
+<li><a href="#work">Work</a></li>
+<li><a href="#process">Process</a></li>
+
+<li><a class="nav-cta" href="#contact">Hire Me</a></li>
+</ul>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-text">
+<div class="eyebrow">Available for projects</div>
+<h1>
+      Crafting Digital
+      <em>Experiences</em>
+      That Convert
+    </h1>
+<p>Freelance designer &amp; developer creating brands, websites, and visuals that make your business impossible to ignore.</p>
+<div class="hero-btns">
+<a class="btn-primary" href="#work">View My Work</a>
+<a class="btn-outline" href="#contact">Let's Talk →</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="hero-card">
+<div class="card-header">
+<div class="avatar">AC</div>
+<div class="card-header-text">
+<h3>Arnav Creations</h3>
+<p>⭐⭐⭐⭐⭐ Top Rated Freelancer</p>
+</div>
+</div>
+<div class="card-stats">
+<div class="stat">
+<div class="stat-num">120+</div>
+<div class="stat-label">Projects</div>
+</div>
+<div class="stat">
+<div class="stat-num">98%</div>
+<div class="stat-label">Satisfaction</div>
+</div>
+<div class="stat">
+<div class="stat-num">5★</div>
+<div class="stat-label">Rating</div>
+</div>
+</div>
+<div class="skill-tags">
+<span class="tag accent">UI/UX Design</span>
+<span class="tag">Branding</span>
+<span class="tag">Web Dev</span>
+<span class="tag">Motion</span>
+<span class="tag">SEO</span>
+</div>
+</div>
+</div>
+</section>
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+<div class="marquee-track">
+<span>UI/UX Design</span><span class="dot">✦</span>
+<span>Brand Identity</span><span class="dot">✦</span>
+<span>Web Development</span><span class="dot">✦</span>
+<span>Logo Design</span><span class="dot">✦</span>
+<span>Motion Graphics</span><span class="dot">✦</span>
+<span>Social Media</span><span class="dot">✦</span>
+<span>SEO Optimization</span><span class="dot">✦</span>
+<span>E-Commerce</span><span class="dot">✦</span>
+<span>UI/UX Design</span><span class="dot">✦</span>
+<span>Brand Identity</span><span class="dot">✦</span>
+<span>Web Development</span><span class="dot">✦</span>
+<span>Logo Design</span><span class="dot">✦</span>
+<span>Motion Graphics</span><span class="dot">✦</span>
+<span>Social Media</span><span class="dot">✦</span>
+<span>SEO Optimization</span><span class="dot">✦</span>
+<span>E-Commerce</span><span class="dot">✦</span>
+</div>
+</div>
+<!-- SERVICES -->
+<section class="section" id="services">
+<div class="section-label">What I Do</div>
+<h2 class="section-title">Services Built<br/>for Real Results</h2>
+<p class="section-sub">Every service is tailored to your goals — not a template, not a cookie-cutter package.</p>
+<div class="services-grid">
+<div class="service-card">
+<div class="service-icon">🎨</div>
+<h3>Brand Identity Design</h3>
+<p>Logos, color systems, typography, and brand guidelines that make you recognizable in seconds and trusted at first glance.</p>
+<div class="service-arrow">Learn more →</div>
+</div>
+<div class="service-card">
+<div class="service-icon">🖥️</div>
+<h3>Website Design &amp; Dev</h3>
+<p>Fast, responsive websites that look sharp on every device. Built for conversions, not just compliments.</p>
+<div class="service-arrow">Learn more →</div>
+</div>
+<div class="service-card">
+<div class="service-icon">📱</div>
+<h3>UI/UX Design</h3>
+<p>User flows, wireframes, and high-fidelity prototypes for apps and platforms that people actually enjoy using.</p>
+<div class="service-arrow">Learn more →</div>
+</div>
+<div class="service-card">
+<div class="service-icon">✨</div>
+<h3>Motion &amp; Animation</h3>
+<p>Micro-interactions, explainer animations, and scroll effects that add depth without distracting from the message.</p>
+<div class="service-arrow">Learn more →</div>
+</div>
+<div class="service-card">
+<div class="service-icon">📣</div>
+<h3>Social Media Design</h3>
+<p>Scroll-stopping posts, reels, and stories designed to grow your audience and keep them engaged.</p>
+<div class="service-arrow">Learn more →</div>
+</div>
+<div class="service-card">
+<div class="service-icon">🛒</div>
+<h3>E-Commerce Setup</h3>
+<p>Shopify, WooCommerce, or custom stores designed to reduce cart abandonment and boost average order value.</p>
+<div class="service-arrow">Learn more →</div>
+</div>
+</div>
+</section>
+<!-- PROCESS -->
+<section class="section process-section" id="process">
+<div class="section-label">How It Works</div>
+<h2 class="section-title">A Process You'll<br/>Actually Enjoy</h2>
+<p class="section-sub">No endless back-and-forth. No surprises on delivery day. Just clear steps from brief to brilliant.</p>
+<div class="process-steps">
+<div class="step">
+<div class="step-num">1</div>
+<h4>Discovery Call</h4>
+<p>We talk about your goals, audience, and vision. I ask the right questions so the brief writes itself.</p>
+</div>
+<div class="step">
+<div class="step-num">2</div>
+<h4>Strategy &amp; Concept</h4>
+<p>I research, plan, and present a clear creative direction before any pixels are pushed.</p>
+</div>
+<div class="step">
+<div class="step-num">3</div>
+<h4>Design &amp; Build</h4>
+<p>Rapid iterations, regular check-ins, and work you can actually preview before it's final.</p>
+</div>
+<div class="step">
+<div class="step-num">4</div>
+<h4>Launch &amp; Support</h4>
+<p>Go live with confidence. I stay on hand for two weeks post-launch to catch anything that needs tweaking.</p>
+</div>
+</div>
+</section>
+<!-- PORTFOLIO -->
+<section class="section" id="work">
+<div class="section-label">Recent Work</div>
+<h2 class="section-title">Projects Worth<br/>Showing Off</h2>
+<p class="section-sub">A selection of brands, websites, and experiences delivered for clients across industries.</p>
+<div class="portfolio-grid">
+<div class="portfolio-card large">
+<div class="portfolio-bg p1"></div>
+<div class="portfolio-overlay">
+<span class="portfolio-tag">Brand Identity</span>
+<h3>NovaBrew Coffee — Complete Rebrand</h3>
+</div>
+</div>
+<div class="portfolio-card">
+<div class="portfolio-bg p2"></div>
+<div class="portfolio-overlay">
+<span class="portfolio-tag">Web Design</span>
+<h3>Finova SaaS Landing Page</h3>
+</div>
+</div>
+<div class="portfolio-card">
+<div class="portfolio-bg p3"></div>
+<div class="portfolio-overlay">
+<span class="portfolio-tag">E-Commerce</span>
+<h3>Lumos Apparel Shopify Store</h3>
+</div>
+</div>
+<div class="portfolio-card">
+<div class="portfolio-bg p4"></div>
+<div class="portfolio-overlay">
+<span class="portfolio-tag">UI/UX</span>
+<h3>Wellio Health App Design</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- TESTIMONIALS -->
+<section class="section" style="background: var(--cream);">
+<div class="section-label">Client Love</div>
+<h2 class="section-title">What People Say</h2>
+<p class="section-sub">Every project is a relationship. Here's how my clients describe the experience.</p>
+<div class="testimonials-grid">
+<div class="testimonial-card">
+<div class="quote-mark">"</div>
+<div class="stars">★★★★★</div>
+<p>Arnav transformed our outdated logo into a brand that finally feels like us. Clients noticed the change before we even announced it.</p>
+<div class="testimonial-author">
+<div class="author-avatar av1">RS</div>
+<div class="author-info">
+<h4>Riya Sharma</h4>
+<p>Founder, Bloom Interiors</p>
+</div>
+</div>
+</div>
+<div class="testimonial-card">
+<div class="quote-mark">"</div>
+<div class="stars">★★★★★</div>
+<p>Delivered our entire website in 10 days, way ahead of schedule, and it converted 3x better than our old site in the first month.</p>
+<div class="testimonial-author">
+<div class="author-avatar av2">KM</div>
+<div class="author-info">
+<h4>Karan Mehta</h4>
+<p>CEO, Finova</p>
+</div>
+</div>
+</div>
+<div class="testimonial-card">
+<div class="quote-mark">"</div>
+<div class="stars">★★★★★</div>
+<p>The attention to detail is incredible. Every page felt intentional. Our users are spending 40% more time on-site since the redesign.</p>
+<div class="testimonial-author">
+<div class="author-avatar av3">PV</div>
+<div class="author-info">
+<h4>Priya Verma</h4>
+<p>Product Lead, Wellio</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PRICING -->
+
+<!-- CTA BANNER -->
+<div class="cta-banner" id="contact">
+<h2>Contact Me on WhatsApp</h2>
+<p>Message me directly for projects and collaborations.</p>
+<a class="btn-white" href="https://wa.me/919244883113">💬 +91 9244883113</a>
+</div>
+<!-- FOOTER -->
+<footer>
+<div class="footer-grid">
+<div>
+<a class="footer-logo" href="#">Arnav<span>.</span>Creations</a>
+<p class="footer-desc">Freelance design &amp; development studio. Building digital things that people remember.</p>
+</div>
+<div class="footer-col">
+<h4>Services</h4>
+<ul>
+<li><a href="#">Brand Identity</a></li>
+<li><a href="#">Web Design</a></li>
+<li><a href="#">UI/UX Design</a></li>
+<li><a href="#">Motion Design</a></li>
+<li><a href="#">Social Media</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="#work">Portfolio</a></li>
+<li><a href="#process">Process</a></li>
+
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Find Me On</h4>
+<ul>
+<li><a href="#">Behance</a></li>
+<li><a href="#">Dribbble</a></li>
+<li><a href="#">LinkedIn</a></li>
+<li><a href="#">Instagram</a></li>
+<li><a href="#">Fiverr</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Arnav Creations. All rights reserved.</span>
+<div class="socials">
+<a href="#">𝕏</a>
+<a href="#">in</a>
+<a href="#">Be</a>
+<a href="#">📷</a>
+</div>
+</div>
+</footer>
+</body>
+</html>
